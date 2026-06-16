@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador GNRE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="../lib/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <header>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">
+        <span class="icon" style="margin-left: 2px;">☀️</span>
+        <span class="icon" style="margin-right: 2px;">🌙</span>
+      </button>
+      <span class="badge">Fiscal · GNRE</span>
+      <h1>Gerador de Linhas GNRE</h1>
+      <p>Importe o relatório de guias e gere as linhas formatadas para importação</p>
+    </header>
+
+    <!-- CONFIGURAÇÃO GERAL -->
+    <div class="card">
+      <div class="card-title">Período de Apuração</div>
+      <div class="grid-info">
+        <div class="field">
+          <label>Competência (MMAAAA)</label>
+          <input id="inp-comp" type="text" placeholder="Ex: 052026" maxlength="6">
+        </div>
+        <div class="info-box">
+          <span class="info-icon">💡</span>
+          <p>A competência define o período de apuração das guias (MMAAAA). Certifique-se de usar o mesmo mês e ano da planilha importada.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINÉIS DE PARÂMETROS FIXOS -->
+    <div class="params-container">
+      <!-- PARÂMETROS ESTADOS CONSOLIDADOS -->
+      <div class="card">
+        <div class="card-title">Estados Consolidados</div>
+        <div class="state-chips">
+          <span class="chip">AP</span>
+          <span class="chip">AM</span>
+          <span class="chip">BA</span>
+          <span class="chip">ES</span>
+          <span class="chip">MG</span>
+          <span class="chip">PR</span>
+          <span class="chip">RJ</span>
+          <span class="chip">SP</span>
+        </div>
+        <div class="fields-grid grid-2">
+          <div class="field">
+            <label>Código do Registro</label>
+            <input id="inp-registro-cons" type="text" value="E316" placeholder="Ex: E316" maxlength="10">
+          </div>
+          <div class="field">
+            <label>Tipo do Imposto (DIG)</label>
+            <input id="inp-dig-cons" type="text" value="000" placeholder="Ex: 000" maxlength="10">
+          </div>
+        </div>
+      </div>
+
+      <!-- PARÂMETROS DEMAIS ESTADOS -->
+      <div class="card">
+        <div class="card-title">Demais Estados (Individuais)</div>
+        <div class="card-desc">
+          Cálculo individual por Nota Fiscal para as outras UFs
+        </div>
+        <div class="fields-grid grid-2">
+          <div class="field">
+            <label>Código do Registro</label>
+            <input id="inp-registro-indiv" type="text" value="E316" placeholder="Ex: E316" maxlength="10">
+          </div>
+          <div class="field">
+            <label>Tipo do Imposto (DIG)</label>
+            <input id="inp-dig-indiv" type="text" value="003" placeholder="Ex: 003" maxlength="10">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPOS FCP (Só aparece se tiver aba FCP) -->
+    <div id="fcp-params-card" class="card fcp-params">
+      <div class="card-title">Parâmetros FCP - Demais Estados</div>
+      <div class="fields-grid">
+        <div class="field">
+          <label>Tipo do Imposto FCP (DIG)</label>
+          <input id="inp-dig-fcp" type="text" value="005" placeholder="Ex: 005" maxlength="10">
+        </div>
+        <div class="field" style="visibility: hidden;"></div>
+        <div class="field" style="visibility: hidden;"></div>
+      </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="card">
+      <div class="card-title">Arquivo Excel</div>
+      <div id="drop-zone">
+        <input type="file" id="file-input" accept=".xlsx,.xls">
+        <span class="icon">📂</span>
+        <div class="label"><strong>Clique para selecionar</strong> ou arraste o arquivo aqui</div>
+        <div class="sub">Suporta .xlsx e .xls · Aba "GUIAS"</div>
+        <div class="loading-overlay">
+          <div class="spinner"></div>
+          <div class="loading-text">Lendo planilha...</div>
+        </div>
+      </div>
+      <div id="file-name">✅ <span id="file-name-text"></span><span id="sheet-type-badge" class="state-badge"
+          style="margin-left: 8px; display: none;"></span><span id="fcp-badge" class="state-badge"
+          style="margin-left: 4px; display: none; color: #f59e0b; border-color: #f59e0b;">🟠 Aba FCP</span></div>
+      <div id="alert-error" class="alert alert-error"></div>
+      <div id="alert-warn" class="alert alert-warn"></div>
+    </div>
+
+    <!-- BOTÃO -->
+    <button id="btn-generate" disabled>Gerar Linhas</button>
+
+    <!-- STATS -->
+    <div id="stats-bar" style="display:none; margin-top:20px;">
+      <div class="stat">
+        <div class="num" id="stat-total">0</div>
+        <div class="lbl">Linhas Geradas</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="stat-com-valor">0</div>
+        <div class="lbl">Com Valor</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="stat-sem-valor">0</div>
+        <div class="lbl">Sem Valor</div>
+      </div>
+    </div>
+
+    <!-- PREVIEW -->
+    <div id="preview-card" class="card" style="margin-top:20px;">
+      <div class="card-title">Preview dos Dados Importados</div>
+      <div class="table-wrap">
+        <table id="preview-table"></table>
+      </div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div id="output-card" class="card">
+      <div class="output-header">
+        <div class="card-title" style="margin-bottom:0">Resultado Agrupado por Estado</div>
+        <button id="btn-copy" onclick="copyAllOutput()" style="display:none;">📋 Copiar Tudo</button>
+      </div>
+      <div id="output-states-container"></div>
+      <div id="output-area" style="display:none;"></div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

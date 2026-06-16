@@ -1,0 +1,58 @@
+========================================================
+GERADOR DE LINHAS GNRE - MANUAL RÁPIDO PARA A ROTINA
+========================================================
+
+Olá! Este programinha foi feito sob medida para facilitar a sua rotina contábil com as guias (EC 87 e ICMS ST). Ele pega a sua planilha Excel de relatório e transforma automaticamente nos códigos prontos (as linhas separadas por |) para você importar no sistema.
+
+Tudo muito rápido, fácil e seguro (nenhum dado seu vai para a internet).
+
+--------------------------------------------------------
+COMO ABRIR O PROGRAMA PELA PRIMEIRA VEZ
+--------------------------------------------------------
+O programa é apenas um arquivo. Você não precisa instalar nada!
+
+1. Salve o arquivo "gerador_gnre.html" na sua Área de Trabalho (ou na pasta que preferir).
+2. Dê dois cliques no "gerador_gnre.html".
+3. Pronto! Ele vai abrir no seu navegador de internet (Google Chrome, Edge, etc) parecendo um site normal, mas funcionando direto do seu computador com 100% de segurança e offline.
+
+--------------------------------------------------------
+COMO USAR NO DIA A DIA
+--------------------------------------------------------
+
+PASSO 1: PREENCHA OS 3 CAMPOS PRINCIPAIS
+Logo no topo, digite os parâmetros que vão compor a nota:
+- Código do Registro: (Ex: E316)
+- Tipo do Imposto (DIG): (Ex: 003)
+- Competência: Mês e Ano (Ex: 042026)
+
+PASSO 2: JOGUE A PLANILHA NO SISTEMA
+- Onde está escrito "Clique para selecionar ou arraste o arquivo aqui", você pode dar um clique e escolher a sua planilha Excel original (aquela mesma que você recebe do sistema).
+- Ele é inteligente: vai perceber sozinho se você subiu a planilha de "Apuração EC 87" (que tem a aba GUIAS) ou a planilha de "ICMS ST" (que tem a aba ICMSS). Ele avisa na tela qual detectou.
+- NOVIDADE (Aba FCP): Se a planilha "Apuração EC 87" possuir a aba "FCP", o sistema detectará automaticamente. Um campo extra aparecerá ("Tipo do Imposto FCP (DIG)") para você informar o código específico do FCP (Ex: 005).
+- Você verá um "Preview" (uma tabelinha de resumo) pra você ter certeza que ele leu as notas fiscais e valores certinho, inclusive distinguindo as guias normais das guias FCP.
+
+PASSO 3: GERAR E COPIAR
+- Clique no botão azul "Gerar Linhas".
+- O sistema vai separar automaticamente todas as guias por Estado (UF) em ordem alfabética. Se houver guias FCP, elas aparecerão agrupadas dentro do respectivo Estado, logo abaixo das guias normais.
+- Para cada estado (Ex: SP, PE, AL), você verá uma caixinha com o texto formatado e um botão exclusivo "Copiar".
+- Clique em "📋 Copiar SP", vá na sua planilha de destino (ou sistema) e faça "Colar" (Ctrl+V). Ele copiará as linhas GUIAS e FCP do Estado juntas, prontas para uso. Repita para os estados que precisar.
+- Dica: Se quiser copiar todos os estados de uma única vez como um grande bloco, tem um botão "Copiar Tudo" lá no topo.
+
+--------------------------------------------------------
+NOVIDADE: CONSOLIDAÇÃO AUTOMÁTICA DE GUIAS (NOVA REGRA)
+--------------------------------------------------------
+Para atender às exigências fiscais, o gerador realiza a consolidação (agrupamento) automática de guias para 8 estados específicos: AP, AM, BA, ES, MG, PR, RJ e SP.
+
+Como funciona:
+- Estados Consolidados (AP, AM, BA, ES, MG, PR, RJ, SP): O programa NÃO gera linhas individuais por nota fiscal e nem gera uma linha de FCP separada. Em vez disso, ele consolida os valores em uma ÚNICA linha utilizando os totais da tabela de resumo no final da planilha.
+- Unificação de DIFAL e FCP: Se houver FCP (FECOP) para esses estados (comum no RJ), o valor do FCP é somado ao valor do DIFAL no 3º campo (total consolidado), e o valor individual do FCP é inserido no 9º campo da linha (que normalmente seria da Nota Fiscal).
+  - Exemplo Sem FCP: |E316|000|ValorDIFAL|Vencimento|CodImposto|||||Competencia|
+  - Exemplo Com FCP: |E316|000|ValorDIFAL+FCP|Vencimento|CodImposto||||ValorFCP|Competencia|
+- Outros Estados (Ex: AL, CE, SE, etc.): O comportamento continua idêntico, gerando linhas individuais por nota fiscal com o número da NF e o DIG preenchido no topo (Ex: 003 para DIFAL e 005 para FCP).
+
+--------------------------------------------------------
+DÚVIDAS FREQUENTES
+--------------------------------------------------------
+- "Deu erro dizendo que não achou aba válida": Verifique se o arquivo Excel que você subiu tem uma aba escrita exatamente 'GUIAS' ou 'ICMSS'.
+- "Preciso de internet para usar?": Não. O arquivo funciona 100% offline de forma autônoma, sem precisar de nenhum outro arquivo ou conexão.
+- "Ele pulou algumas linhas do Excel": Não se preocupe, o programa foi programado para ignorar sujeiras do relatório, como células vazias, "#N/A" ou linhas de totais. Ele só pega o que é Nota Fiscal válida de verdade.

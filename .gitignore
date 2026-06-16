@@ -1,0 +1,13 @@
+# Ignorar planilhas de dados sensíveis/fiscais
+*.xlsx
+*.xls
+*.csv
+
+# Compactados e backups
+*.rar
+*.zip
+
+# Pastas de desenvolvimento/dependências
+node_modules/
+__pycache__/
+.env
